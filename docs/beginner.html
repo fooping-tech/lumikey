@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lumikey beginner 組み立てガイド | JEWEL1k</title>
+  <meta name="description" content="JEWEL1k lumikey beginner の組み立て手順。スルーホール部品で、はじめてのはんだ付けを体験しながら光る1キーを完成させます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/jewel1k-guide.css">
+</head>
+<body class="theme-beginner">
+  <nav class="nav" aria-label="ページ内ナビゲーション">
+    <a class="nav-logo" href="https://fooping-tech.github.io/jewel1k-site/">JEWEL1k</a>
+    <ul class="nav-links">
+      <li><a href="#parts">部品と工具</a></li>
+      <li><a href="#tips">はんだ付けの基本</a></li>
+      <li><a href="#steps">組み立て手順</a></li>
+      <li><a href="#trouble">困ったときは</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" data-ghost="THD">
+    <div class="hero-inner">
+      <p class="eyebrow">JEWEL1k Experience Series / Assembly Guide</p>
+      <h1>lumikey <span>beginner</span></h1>
+      <p class="hero-copy">はじめてのはんだ付けに、ちょうどいい。</p>
+      <p class="hero-lead">足のついたスルーホール部品を使う、はんだ付け入門モデルです。部品点数が少なく、回路の流れが目で追えます。ちゃんと完成できて、なぜ光るのかもちゃんと分かる。このページの手順どおりに進めてください。</p>
+      <dl class="hero-meta">
+        <div><dt>難易度</dt><dd><span class="stars" aria-label="3段階中の2">★★☆</span></dd></div>
+        <div><dt>はんだ付け</dt><dd>スルーホール（THD）部品</dd></div>
+        <div><dt>カラー</dt><dd class="swatches">
+          <span class="swatch" style="--c: var(--oboro)">朧金</span>
+          <span class="swatch" style="--c: var(--beni)">紅柘榴</span>
+          <span class="swatch" style="--c: var(--fuji)">藤紫</span>
+        </dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <ol class="stages" aria-label="lumikey の3つのステージ">
+    <li>starter</li>
+    <li><span aria-current="page">beginner</span></li>
+    <li><a href="challenger.html">challenger</a></li>
+  </ol>
+
+  <main>
+    <section id="concept">
+      <div class="sec-head">
+        <p class="eyebrow">Concept</p>
+        <h2>最初の成功体験をつくる1キー</h2>
+      </div>
+      <div class="sec-body">
+        <p>lumikey は、作る体験そのものがプロダクトの1キー・キーボード型キーホルダーです。beginner は、はんだごてを初めて握る人のためのステージ。難しすぎず、でも簡単すぎない部品構成にしています。</p>
+        <p>抵抗、LED、スイッチ、電池。4種類の部品をつなぐだけの回路なので、完成したときに「なぜ光るのか」まで説明できるようになります。</p>
+      </div>
+    </section>
+
+    <section id="parts">
+      <div class="sec-head">
+        <p class="eyebrow">Parts &amp; Tools</p>
+        <h2>部品と工具</h2>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>キットの部品</h3>
+          <ul>
+            <li>lumikey PCB（beginner）</li>
+            <li class="diff" data-tag="THD">抵抗（リード付き）</li>
+            <li class="diff" data-tag="THD">LED（リード付き）</li>
+            <li>メカニカルキースイッチ（MX互換・青軸）</li>
+            <li>キーキャップ</li>
+            <li>電池ホルダ</li>
+            <li>電池（CR1220）</li>
+            <li>ケース</li>
+            <li>カバー</li>
+            <li>M2ねじ × 2</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>用意する工具</h3>
+          <ul>
+            <li>はんだごて</li>
+            <li>フラックス入りはんだ</li>
+            <li>ニッパー</li>
+            <li>プラスドライバー</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="sec-head">
+        <p class="eyebrow">Before You Start</p>
+        <h2>はんだ付けの基本</h2>
+      </div>
+      <div class="note">
+        <strong>温めてから、流す</strong>
+        <ol>
+          <li>こて先を、基板の丸い金属部分（ランド）と部品の足の両方に当てます。</li>
+          <li>2〜3秒温めたら、こて先ではなく足とランドの境目にはんだを当てて溶かします。</li>
+          <li>はんだが山の形に広がったら、はんだを離し、続けてこてを離します。</li>
+          <li>固まるまで部品を動かさずに待ちます。</li>
+        </ol>
+      </div>
+      <div class="note">
+        <strong>作業前の準備</strong>
+        <p>こて先は高温になります。こて台を使い、換気のよい場所で作業してください。作業前に金属部分へ触れて静電気を逃がしておきましょう。</p>
+      </div>
+    </section>
+
+    <section id="steps">
+      <div class="sec-head">
+        <p class="eyebrow">Assembly</p>
+        <h2>組み立て手順</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <figure class="step-media"><img src="assets/images/beginner/parts.jpg" alt="lumikey beginner の部材一式。ケース、カバー、電池、抵抗、LED、電池ホルダ、キースイッチ、基板、ねじ2本" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>部品が全部揃っているか確認する</h3>
+            <p>写真と見比べて、部品がすべて揃っていることを確認します。工具やはんだも含め、作業中に足りなくならないよう先にチェックしておきます。</p>
+          </div>
+        </li>
+        <li class="is-key">
+          <figure class="step-media"><img src="assets/images/beginner/led-polarity.jpg" alt="基板とLEDと抵抗。基板のLED取り付け位置に + の印があり、LEDは片方の足が長い" loading="lazy"></figure>
+          <div class="step-detail">
+            <span class="step-tag">THD</span>
+            <h3>LEDの向きを確認する</h3>
+            <p>LED（発光ダイオード）には向きがあります。2本の足のうち、片方が長くなっています。</p>
+            <p class="step-warn">基板の「+」が書いてあるほうの穴に、LEDの長い足を入れます。逆に付けると光りません。</p>
+            <p>抵抗に向きはありません。どちら向きに入れても大丈夫です。</p>
+          </div>
+        </li>
+        <li class="is-key">
+          <figure class="step-media"><img src="assets/images/beginner/thd-inserted.jpg" alt="基板にLEDと抵抗を差し込んだ状態。LEDは切り欠きに寝かせてあり、足が裏側へ出ている" loading="lazy"></figure>
+          <div class="step-detail">
+            <span class="step-tag">THD</span>
+            <h3>LEDと抵抗を差し込んではんだ付けする</h3>
+            <p>写真のように、LEDと抵抗の足を曲げて基板の穴に差し込みます。LEDは基板の切り欠きに寝かせる向きです。</p>
+            <p>足とランドをはんだ付けしたら、余った足をニッパーでカットします。切った足が飛ばないよう、指で押さえながら切ってください。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image5.png" alt="キースイッチ" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>キースイッチを準備する</h3>
+            <p>スイッチの脚がまっすぐかどうかを確認します。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image6.png" alt="キースイッチのリードをニッパーでカットする様子" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>右側のリードを 3mm カットする</h3>
+            <p>キースイッチの右側のリードをニッパーで 3mm カットします。切りくずが飛ばないよう注意してください。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image7.png" alt="基板にキースイッチをはんだ付けする様子" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>キースイッチをはんだ付けする</h3>
+            <p>スイッチが斜めに入らないよう、まず片側だけ軽くはんだを流して位置を調整し、それから本付けします。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image8.png" alt="電池ホルダ" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>電池ホルダを準備する</h3>
+            <p>固定ツメやリードの状態を確認します。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image9.png" alt="電池ホルダの突起をカットする様子" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>電池ホルダの突起をカットする</h3>
+            <p>ニッパーで突起をカットし、切断面が鋭くならないよう軽く整えます。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image10.png" alt="基板に電池ホルダをはんだ付けする様子" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>電池ホルダをはんだ付けする</h3>
+            <p>カットした部分が中央に来る向きではんだ付けします。電池ホルダが斜めにならないよう気をつけ、リードの根元まではんだが流れているか確認します。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image12.jpeg" alt="組み立てが完了した lumikey" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>余分なリードを切って完成</h3>
+            <p>電池ホルダの飛び出した部分をカットします。仕上げにフラックスを拭き取り、LEDの点灯とキーのクリックを確認しましょう。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="trouble">
+      <div class="sec-head">
+        <p class="eyebrow">Troubleshooting</p>
+        <h2>困ったときは</h2>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>LEDが光らない</h3>
+          <ul>
+            <li>LEDの向きを再確認します。長い足が基板の「+」側です。</li>
+            <li>電池の向きが間違っていないか確認します。</li>
+            <li>はんだがランドと足の両方に付いているか確認します。玉のように丸く浮いている場合は、もう一度温め直します。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>キーキャップが外れやすい</h3>
+          <ul>
+            <li>キースイッチとキーキャップの間にラップを挟んで、隙間を調整してください。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="finish">
+      <p class="eyebrow">Completed</p>
+      <h2>はじめての1キー、完成です。</h2>
+      <p>キートップはお好みのキーキャップに交換できます。もっと細かい作業に挑戦したくなったら、次は challenger へ。</p>
+      <div class="btn-row">
+        <a class="btn" href="challenger.html">challenger のガイドを見る</a>
+        <a class="btn btn-ghost" href="https://fooping.booth.pm/items/8193059">BOOTHで見る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> JEWEL1k / 透明革新STORE ・ <a href="https://fooping-tech.github.io/jewel1k-site/">JEWEL1k ブランドサイト</a></p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

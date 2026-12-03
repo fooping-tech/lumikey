@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lumikey challenger 組み立てガイド | JEWEL1k</title>
+  <meta name="description" content="JEWEL1k lumikey challenger の組み立て手順。1608サイズのチップ部品をはんだ付けして、光る1キーを完成させます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/jewel1k-guide.css">
+</head>
+<body class="theme-challenger">
+  <nav class="nav" aria-label="ページ内ナビゲーション">
+    <a class="nav-logo" href="https://fooping-tech.github.io/jewel1k-site/">JEWEL1k</a>
+    <ul class="nav-links">
+      <li><a href="#parts">部品と工具</a></li>
+      <li><a href="#tips">1608のコツ</a></li>
+      <li><a href="#steps">組み立て手順</a></li>
+      <li><a href="#trouble">困ったときは</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" data-ghost="1608">
+    <div class="hero-inner">
+      <p class="eyebrow">JEWEL1k Experience Series / Assembly Guide</p>
+      <h1>lumikey <span>challenger</span></h1>
+      <p class="hero-copy">「作れる」から、「攻めて作る」へ。</p>
+      <p class="hero-lead">1.6mm × 0.8mm のチップ部品に、ピンセットとこて先で向き合うモデルです。部品点数は少なく、ひとつひとつの精度が仕上がりを決めます。このページの手順どおりに進めれば、光る1キーが完成します。</p>
+      <dl class="hero-meta">
+        <div><dt>難易度</dt><dd><span class="stars" aria-label="3段階中の3">★★★</span></dd></div>
+        <div><dt>はんだ付け</dt><dd>SMD 1608 チップ部品</dd></div>
+        <div><dt>カラー</dt><dd class="swatches">
+          <span class="swatch" style="--c: var(--oboro)">朧金</span>
+          <span class="swatch" style="--c: var(--beni)">紅柘榴</span>
+          <span class="swatch" style="--c: var(--fuji)">藤紫</span>
+        </dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <ol class="stages" aria-label="lumikey の3つのステージ">
+    <li>starter</li>
+    <li><a href="beginner.html">beginner</a></li>
+    <li><span aria-current="page">challenger</span></li>
+  </ol>
+
+  <main>
+    <section id="concept">
+      <div class="sec-head">
+        <p class="eyebrow">Concept</p>
+        <h2>次の壁を越えるための1キー</h2>
+      </div>
+      <div class="sec-body">
+        <p>lumikey は、作る体験そのものがプロダクトの1キー・キーボード型キーホルダーです。challenger はその最上位ステージ。チップ抵抗とチップLEDを自分の手で実装し、青軸のクリックとともに光らせます。</p>
+        <p>ピンセットの扱い、こて先の当て方、はんだ量のコントロール。スルーホールでは身につかない感覚を、手のひらサイズの基板で練習できます。</p>
+      </div>
+    </section>
+
+    <section id="parts">
+      <div class="sec-head">
+        <p class="eyebrow">Parts &amp; Tools</p>
+        <h2>部品と工具</h2>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>キットの部品</h3>
+          <ul>
+            <li>lumikey PCB（challenger）</li>
+            <li class="diff" data-tag="1608">チップ抵抗</li>
+            <li class="diff" data-tag="1608">チップLED</li>
+            <li>メカニカルキースイッチ（MX互換・青軸）</li>
+            <li>キーキャップ</li>
+            <li>電池ホルダ</li>
+            <li>電池</li>
+            <li>ケース</li>
+            <li>カバー</li>
+            <li>M2ねじ × 2</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>用意する工具</h3>
+          <ul>
+            <li>はんだごて</li>
+            <li>フラックス入りはんだ</li>
+            <li class="diff" data-tag="必須">ピンセット</li>
+            <li>ニッパー</li>
+            <li>プラスドライバー</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="sec-head">
+        <p class="eyebrow">Before You Start</p>
+        <h2>1608 をきれいに付けるコツ</h2>
+      </div>
+      <div class="note">
+        <strong>片側から固定する</strong>
+        <ol>
+          <li>ランドの片方にだけ、先に少量のはんだを盛ります。</li>
+          <li>そのはんだをこて先で溶かしながら、ピンセットでつまんだ部品を横から滑り込ませます。</li>
+          <li>こてを離し、固まるまで部品を動かさずに待ちます。</li>
+          <li>位置がまっすぐなら、反対側のランドにはんだを流して完了です。</li>
+        </ol>
+      </div>
+      <div class="note">
+        <strong>作業前の準備</strong>
+        <p>チップ部品は落とすと見つけにくいので、白い紙やトレーの上で作業します。作業前に金属部分へ触れて静電気を逃がしておきましょう。</p>
+      </div>
+    </section>
+
+    <section id="steps">
+      <div class="sec-head">
+        <p class="eyebrow">Assembly</p>
+        <h2>組み立て手順</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <figure class="step-media"><img src="assets/images/image.jpeg" alt="lumikey の組み立てに必要な部材一式" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>部材を確認する</h3>
+            <p>必要な部材がすべて揃っていることを確認します。工具やはんだも含め、作業中に足りなくならないよう先にチェックしておきます。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image1.png" alt="lumikey の基板" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>基板を取り出す</h3>
+            <p>部品面と裏面に傷や反りがないか軽く確認します。</p>
+          </div>
+        </li>
+        <li class="is-key">
+          <figure class="step-media"><img src="assets/images/image2.png" alt="R2 と R3 にチップ抵抗を置いた基板" loading="lazy"></figure>
+          <div class="step-detail">
+            <span class="step-tag">1608 CHIP</span>
+            <h3>R2・R3 にチップ抵抗を付ける</h3>
+            <p>R2 と R3 にチップ抵抗をはんだ付けします。位置がずれないよう、ピンセットで支えながら作業するときれいに仕上がります。抵抗に向きはありません。</p>
+          </div>
+        </li>
+        <li class="is-key">
+          <figure class="step-media"><img src="assets/images/image3.png" alt="LED2 にチップLEDを配置する様子" loading="lazy"></figure>
+          <div class="step-detail">
+            <span class="step-tag">1608 CHIP</span>
+            <h3>LED2 にチップLEDを置く</h3>
+            <p>LED2 にチップLEDを向きを合わせて置きます。</p>
+            <p class="step-warn">チップLEDの裏面の ◀︎ と、基板シルクの ◀︎ が同じ方向を向いていることを必ず確認してください。</p>
+          </div>
+        </li>
+        <li class="is-key">
+          <figure class="step-media"><img src="assets/images/image4.png" alt="向きを合わせてはんだ付けしたチップLED" loading="lazy"></figure>
+          <div class="step-detail">
+            <span class="step-tag">1608 CHIP</span>
+            <h3>チップLEDをはんだ付けする</h3>
+            <p>◀︎ の向きが合った状態ではんだ付けします。ランド同士がはんだでつながっていないか、ルーペで確認すると安心です。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image5.png" alt="キースイッチ" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>キースイッチを準備する</h3>
+            <p>スイッチの脚がまっすぐかどうかを確認します。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image6.png" alt="キースイッチのリードをニッパーでカットする様子" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>右側のリードを 3mm カットする</h3>
+            <p>キースイッチの右側のリードをニッパーで 3mm カットします。切りくずが飛ばないよう注意してください。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image7.png" alt="基板にキースイッチをはんだ付けする様子" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>キースイッチをはんだ付けする</h3>
+            <p>スイッチが斜めに入らないよう、まず片側だけ軽くはんだを流して位置を調整し、それから本付けします。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image8.png" alt="電池ホルダ" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>電池ホルダを準備する</h3>
+            <p>固定ツメやリードの状態を確認します。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image9.png" alt="電池ホルダの突起をカットする様子" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>電池ホルダの突起をカットする</h3>
+            <p>ニッパーで突起をカットし、切断面が鋭くならないよう軽く整えます。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image10.png" alt="基板に電池ホルダをはんだ付けする様子" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>電池ホルダをはんだ付けする</h3>
+            <p>カットした部分が中央に来る向きではんだ付けします。電池ホルダが斜めにならないよう気をつけ、リードの根元まではんだが流れているか確認します。</p>
+          </div>
+        </li>
+        <li>
+          <figure class="step-media"><img src="assets/images/image12.jpeg" alt="組み立てが完了した lumikey" loading="lazy"></figure>
+          <div class="step-detail">
+            <h3>余分なリードを切って完成</h3>
+            <p>電池ホルダの飛び出した部分をカットします。仕上げにフラックスを拭き取り、LEDの点灯とキーのクリックを確認しましょう。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="trouble">
+      <div class="sec-head">
+        <p class="eyebrow">Troubleshooting</p>
+        <h2>困ったときは</h2>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>LEDが光らない</h3>
+          <ul>
+            <li>チップLEDの ◀︎ の向きを再確認します。</li>
+            <li>電池の向きが間違っていないか確認します。</li>
+            <li>チップ部品の両端にはんだが乗っているか、ルーペで確認します。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>写真と光り方が違う</h3>
+          <ul>
+            <li>challenger のチップLEDは白色です。写真とは見え方が異なる場合があります。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>キーキャップが外れやすい</h3>
+          <ul>
+            <li>キースイッチとキーキャップの間にラップを挟んで、隙間を調整してください。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="finish">
+      <p class="eyebrow">Completed</p>
+      <h2>壁をひとつ、越えました。</h2>
+      <p>1608 を付けきった手は、もう次の基板に向かえます。キートップはお好みのキーキャップに交換できます。</p>
+      <div class="btn-row">
+        <a class="btn" href="https://fooping.booth.pm/items/8222235">BOOTHで見る</a>
+        <a class="btn btn-ghost" href="https://fooping-tech.github.io/jewel1k-site/">JEWEL1k ブランドサイト</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> JEWEL1k / 透明革新STORE ・ <a href="beginner.html">lumikey beginner のガイド</a></p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
