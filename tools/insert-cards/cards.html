@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>lumikey 同梱カード</title>
+  <!-- 使い方: cards.html?model=beginner&copies=14  (model: beginner | challenger, copies: 印刷する枚数)
+       ブラウザで開いて印刷するか、make_pdf.sh で PDF にします。 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&display=block" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      --ink: #3a3330;
+      --cut: #b9b2a6;
+      --tag: #4f7f96;
+      --font: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: var(--font); color: var(--ink); background: #fff; }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      display: grid;
+      place-content: center;
+      break-after: page;
+      overflow: hidden;
+    }
+    .sheet:last-child { break-after: auto; }
+    .grid { display: grid; border-top: 0.2mm dashed var(--cut); border-left: 0.2mm dashed var(--cut); }
+
+    .card {
+      border-right: 0.2mm dashed var(--cut);
+      border-bottom: 0.2mm dashed var(--cut);
+      padding: 2.5mm 3mm;
+      display: grid;
+      grid-template-columns: 21mm minmax(0, 1fr);
+      gap: 2.5mm;
+      overflow: hidden;
+    }
+    .card.is-empty { visibility: hidden; }
+
+    .logo { display: grid; align-content: center; justify-items: center; gap: 0.6mm; }
+    .logo-mark {
+      width: 100%;
+      padding: 1mm 0;
+      border-top: 0.2mm solid var(--ink);
+      border-bottom: 0.2mm solid var(--ink);
+      font-weight: 300;
+      font-size: 8.6mm;
+      line-height: 1.08;
+      text-align: center;
+    }
+    .logo-mark span { display: block; }
+    .logo-tag { font-size: 1.45mm; letter-spacing: 0.04em; color: var(--tag); font-style: italic; white-space: nowrap; }
+    .logo img { width: 100%; height: auto; }
+
+    .body { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1.2mm; min-width: 0; }
+    .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2mm; align-items: start; }
+    .title { font-weight: 400; font-size: 3.5mm; line-height: 1.32; }
+    .title span { display: block; white-space: nowrap; }
+    .title span:first-child { font-size: 4mm; }
+    .qr { width: 14.5mm; height: 14.5mm; }
+    .qr svg { width: 100%; height: 100%; display: block; }
+    .notes { font-size: 2.05mm; line-height: 1.42; font-weight: 500; text-align: justify; }
+
+    .toolbar {
+      font: 14px/1.6 var(--font);
+      padding: 12px 16px;
+      background: #f2efe8;
+      border-bottom: 1px solid #d9d3c7;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+    }
+    .toolbar label { display: inline-flex; gap: 6px; align-items: center; }
+    .toolbar select, .toolbar input, .toolbar button { font: inherit; padding: 2px 8px; }
+    .toolbar input { width: 5em; }
+    @media screen { .sheet { margin: 16px auto; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18); } body { background: #dedad2; } }
+    @media print { .toolbar { display: none; } }
+  </style>
+</head>
+<body>
+  <form class="toolbar" id="toolbar">
+    <label for="model">モデル
+      <select id="model" name="model">
+        <option value="beginner">beginner</option>
+        <option value="challenger">challenger</option>
+      </select>
+    </label>
+    <label for="copies">枚数 <input id="copies" name="copies" type="number" min="1" max="2000"></label>
+    <button type="submit">反映</button>
+    <button type="button" id="print">印刷 / PDF保存</button>
+    <span id="summary"></span>
+  </form>
+  <div id="sheets"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="cards.config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.CARD_CONFIG;
+      var params = new URLSearchParams(location.search);
+      var modelKey = cfg.models[params.get("model")] ? params.get("model") : "beginner";
+      var model = cfg.models[modelKey];
+
+      var cols = Math.max(1, Math.floor((210 - cfg.pageMargin * 2) / cfg.card.width));
+      var rows = Math.max(1, Math.floor((297 - cfg.pageMargin * 2) / cfg.card.height));
+      var perSheet = cols * rows;
+      var copies = parseInt(params.get("copies"), 10);
+      if (!(copies > 0)) copies = perSheet;
+      var sheetCount = Math.ceil(copies / perSheet);
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+
+      function qrSvg(text) {
+        if (typeof qrcode !== "function") return null;
+        var qr = qrcode(0, "M");
+        qr.addData(text);
+        qr.make();
+        var n = qr.getModuleCount();
+        var d = "";
+        for (var r = 0; r < n; r++) {
+          for (var c = 0; c < n; c++) {
+            if (qr.isDark(r, c)) d += "M" + c + " " + r + "h1v1h-1z";
+          }
+        }
+        var ns = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 " + n + " " + n);
+        svg.setAttribute("shape-rendering", "crispEdges");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", text);
+        var path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "#3a3330");
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function buildCard() {
+        var card = el("div", "card");
+        card.style.width = cfg.card.width + "mm";
+        card.style.height = cfg.card.height + "mm";
+
+        var logo = el("div", "logo");
+        if (cfg.logoImage) {
+          var img = el("img");
+          img.src = cfg.logoImage;
+          img.alt = cfg.shop.name.join("");
+          logo.appendChild(img);
+        } else {
+          var mark = el("div", "logo-mark");
+          cfg.shop.name.forEach(function (line) { mark.appendChild(el("span", "", line)); });
+          logo.appendChild(mark);
+          logo.appendChild(el("div", "logo-tag", cfg.shop.tagline));
+        }
+
+        var body = el("div", "body");
+        var head = el("div", "head");
+        var title = el("div", "title");
+        model.title.forEach(function (line) { title.appendChild(el("span", "", line)); });
+        var qr = el("div", "qr");
+        var svg = qrSvg(model.url);
+        if (svg) qr.appendChild(svg); else qr.textContent = "QR生成に失敗";
+        head.appendChild(title);
+        head.appendChild(qr);
+        body.appendChild(head);
+        body.appendChild(el("div", "notes", model.notes.map(function (t) { return "●" + t; }).join("")));
+
+        card.appendChild(logo);
+        card.appendChild(body);
+        return card;
+      }
+
+      var root = document.getElementById("sheets");
+      var template = buildCard();
+      var left = copies;
+      for (var s = 0; s < sheetCount; s++) {
+        var sheet = el("div", "sheet");
+        var grid = el("div", "grid");
+        grid.style.gridTemplateColumns = "repeat(" + cols + ", " + cfg.card.width + "mm)";
+        // 最後の用紙も枠ごと埋めて、どこを切っても同じ寸法になるようにする
+        for (var i = 0; i < perSheet; i++) {
+          grid.appendChild(template.cloneNode(true));
+          left--;
+        }
+        sheet.appendChild(grid);
+        root.appendChild(sheet);
+      }
+
+      document.title = "lumikey-" + modelKey + "-cards";
+      document.getElementById("model").value = modelKey;
+      document.getElementById("copies").value = copies;
+      document.getElementById("summary").textContent =
+        "A4 1枚に " + perSheet + " 枚（" + cols + "列 × " + rows + "段）、用紙 " + sheetCount + " 枚、合計 " + (sheetCount * perSheet) + " 枚";
+      document.getElementById("print").addEventListener("click", function () { window.print(); });
+    })();
+  </script>
+</body>
+</html>
